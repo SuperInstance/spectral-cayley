@@ -153,6 +153,22 @@ map is `synergy-brainstorming` (`ESTATE-BEGINNINGS.md`,
 - Cheeger, J. (1970). A lower bound for the smallest eigenvalue of
   the Laplacian. *Problems in Analysis*, Princeton.
 
+## Not this? Look next
+
+- Need a *certified* λ₂ enclosure for an arbitrary graph (residual bound, Cheeger, cannot-certify answer)? Use [certified-spectral-gap](https://github.com/SuperInstance/certified-spectral-gap). This crate computes exact small-graph quantities for Cayley graphs from permutation generators; its numbers are not enclosures.
+- Need a general graph library or large sparse eigensolver? Use petgraph / nalgebra / faer. Generators here are explicit permutations of {0,…,n−1}; there is no abstract group API.
+- Need sheaf/connection Laplacians (stalks, holonomy)? Use [coboundary-core](https://github.com/SuperInstance/coboundary-core); this Laplacian is L = D − A on vertices only.
+
+## Goes with
+
+Recipe: generators → `CayleyGraph` → λ₁ (algebraic connectivity) + expansion → feed λ₁ to [conservation-core](https://github.com/SuperInstance/conservation-core) diffusion pricing, or cross-check the same graph through [certified-spectral-gap](https://github.com/SuperInstance/certified-spectral-gap) when a checkable enclosure is required. Eigenvalues are 0-based ascending λ₀≤λ₁≤…; λ₀=0 multiplicity = #components.
+
+## Help improve / expand
+
+- More closed-form families (hypercube, cycles, complete) pinned against the numeric solver: each family needs the theorem stated and a test that would fail if conventions drifted.
+- Directed/weighted Cayley variants: state symmetrisation explicitly; current graph is undirected, unweighted, loops dropped, duplicate edges collapsed.
+- Report a generator set where λ₁>0 but the graph is disconnected (or vice versa) — that breaks the stated theorem.
+
 ## License
 
 MIT
