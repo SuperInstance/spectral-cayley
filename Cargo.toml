@@ -1,7 +1,14 @@
 [package]
-license = "MIT"
 name = "spectral-cayley"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Spectral analysis of Cayley graphs from permutation generators: Laplacian eigenvalues, algebraic connectivity, conservation ratio, exact edge expansion"
+repository = "https://github.com/SuperInstance/spectral-cayley"
+documentation = "https://docs.rs/spectral-cayley"
+readme = "README.md"
+keywords = ["cayley-graph", "spectral", "laplacian", "graph-theory", "eigenvalues"]
+categories = ["mathematics", "science", "algorithms"]
 
 [dependencies]
